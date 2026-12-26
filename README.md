@@ -18,19 +18,40 @@
 
 ## 在 iPhone 上使用
 
-手机只需联网和系统自带的「快捷指令」。每次直接设置锁屏，无需把整套壁纸存进相簿。
+用 iPhone 打开下面两个 iCloud 链接，分别添加快捷指令。手机联网即可取图，无需把整套壁纸存进相簿。也可以先[预览本周壁纸](https://rordo.top/lexiscape/)。
 
-| 每日时间 | iCloud 快捷指令 |
+| 每天运行时间 | 点击添加快捷指令 |
 | --- | --- |
-| 04:00 | 待补充 <!-- iCloud 04 --> |
-| 16:00 | 待补充 <!-- iCloud 16 --> |
+| 04:00 | [Lexiscape · Morning](https://www.icloud.com/shortcuts/aec1ec1f76d5431dbf483c2758897b0b) |
+| 16:00 | [Lexiscape · Afternoon](https://www.icloud.com/shortcuts/9fb1fda4c2d947619a0956b41f92e2b9) |
 
-链接发布后，按以下步骤设置。
+### 设置自动换图
 
-1. 在 iPhone 上准备一个照片锁屏。打开上面两个链接，分别添加快捷指令。
-2. 各手动运行一次，选择目标锁屏，允许访问壁纸站点与更换墙纸。检查文字是否完整、是否避开时钟。
-3. 打开「快捷指令 → 自动化」，新建「特定时间」自动化，选择每天 **04:00**、立即运行，选中清晨的快捷指令。再为 **16:00** 设置一次，选中下午的快捷指令。
-4. 次日检查手机锁定时能否自动更新。手机按当地时间触发，站点按香港时间排期。出行跨时区时，两者可能不同步。
+1. **选好墙纸。** 准备一个照片锁屏。在「快捷指令」里点每条指令右上角的「…」，检查最后一步的目标墙纸。截图中的「墙纸 3」是示例。图中同时更换锁定屏幕和主屏幕，若想保留主屏幕，请只勾选「锁定屏幕」。关闭「显示预览」和「裁剪到主体」。
+2. **手动试运行。** 两条指令各运行一次，按提示允许访问 `rordo.top` 和更换墙纸。锁屏查看文字是否完整。
+3. **创建清晨自动化。** 打开「快捷指令 → 自动化 → ＋ → 特定时间」，设为 **04:00**，勾选「每天」和「立即运行」。点「下一步」，选择 **Lexiscape · Morning**。
+4. **创建下午自动化。** 重复上一步，时间改为 **16:00**，选择 **Lexiscape · Afternoon**。两条自动化都需要在自己的手机上创建。手机按当地时间触发，站点按香港时间排期。
+
+<p align="center">
+  <a href="docs/examples/shortcut-morning.jpg"><img src="docs/examples/shortcut-morning.jpg" width="40%" alt="Morning 快捷指令的六个操作，包括日期格式、取图地址和墙纸设置"></a>
+  <a href="docs/examples/automation-morning.jpg"><img src="docs/examples/automation-morning.jpg" width="40%" alt="清晨自动化设置，特定时间 04:00、每天、立即运行"></a>
+</p>
+
+<details>
+<summary>iCloud 链接打不开？按左图手动制作快捷指令</summary>
+
+新建快捷指令，命名为 **Lexiscape · Morning**，依次添加以下操作。每一步都可以选用上一步的输出。
+
+1. **当前日期**。
+2. **格式化日期**。日期格式选「自定义」，填入 `yyyy-MM-dd`，区域选「英语（美国）」。
+3. **URL**。先输入 `https://rordo.top/lexiscape/`，从变量栏插入蓝色的「格式化后的日期」，最后输入 `-04.jpg`。例如 2026 年 12 月 27 日会拼成 `https://rordo.top/lexiscape/2026-12-27-04.jpg`。
+4. **获取 URL 内容**。使用默认的 GET 方法。
+5. **从输入中获取图像**。输入选「URL 的内容」。
+6. **设置墙纸照片**。选择上一步的图像和自己的目标墙纸，关闭「显示预览」和「裁剪到主体」。
+
+复制这条指令，改名为 **Lexiscape · Afternoon**，仅将 URL 末尾改为 `-16.jpg`。然后按上面的步骤试运行并创建两条自动化。
+
+</details>
 
 [Apple 时间触发器说明](https://support.apple.com/guide/shortcuts/apd932ff833f/ios) · [自行部署与手动搭建快捷指令](docs/08-delivery.md)
 

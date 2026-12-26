@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Only the reviewed README examples may bypass text decoding.
 EXAMPLES = {
+    "docs/examples/automation-morning.jpg": "1f56e4fa9dad8e06bc707ef733c65e81e15211b55fbd6c475f2e97a74c5a667b",
+    "docs/examples/shortcut-morning.jpg": "ebb0a40762957988d67dae6bd79c3f40c0fdb3fa86cdb9225e095da9ed02c95f",
     "docs/examples/dune.jpg": "805ecdefbb17115808d951a9db3883ef55ccfb3721d6c6364464549dd1426d13",
     "docs/examples/skyscraper.jpg": "244bfc0d16b33a9e5ae77353cf98e91c153e6ee6a6b9effc1086df14a3c4a276",
     "docs/examples/translucent.jpg": "08d9d89ad29446404722e2d2d895fb635fd8f6412bc1f2af2d79126d489e8deb",
