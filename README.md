@@ -8,13 +8,13 @@
   <img src="docs/examples/skyscraper.jpg" width="30%" alt="城市天际线，skyscraper · 摩天楼">
 </p>
 
-摄影来自 Unsplash，依次为 [ysdnsingh](https://unsplash.com/photos/vUqQUabK3e8)、[rocinante_11](https://unsplash.com/photos/vPyhiJjBlSM)、[withfede](https://unsplash.com/photos/lt8JTmjav2Y)。上图为 iPhone 16 Pro 实机锁屏截图。
+Lexiscape 是一个开源的 iPhone 壁纸生成工具，将摄影美学与碎片化英语学习相结合。每天两次自动更换锁屏壁纸，每张摄影作品都配有与画面相呼应的英文单词、音标和中文释义。智能排版让文字自然融入画面。无需安装额外 App，无需付费，无需预存壁纸，也不占用相簿空间。一次设置好快捷指令和自动化，**连续 527 天不重复**。让每一次亮屏，都成为一次不经意的学习。
 
 ## 图和词怎么配
 
 从 [Unsplash Dataset Lite](https://github.com/unsplash/datasets) 的摄影标签中找词，用 [ECDICT](https://github.com/skywind3000/ECDICT) 查音标和中文释义。视觉语言模型（VLM）看竖屏裁切后的照片，判断画面能否解释这个词，并从词典里选一个贴切的短义。例如，照片里一只狗戴着 *collar*，这个词就取“颈圈”这一义。
 
-每轮中，照片和单词都只出现一次。当前词库共 **1,054 对**，每天两张，**527 天**后循环。文字会根据照片的明暗和留白调整颜色与位置。
+当前词库共 **1,054 对**，每轮中每张照片和每个单词都只出现一次。文字会根据照片的明暗和留白调整颜色与位置。
 
 ## 在 iPhone 上使用
 
@@ -212,6 +212,10 @@ git diff -- catalog.json
 ### 实验与更多内容
 
 [设计索引](docs/design.md)按流程图的八个环节列出最终决策、方案对照和复现入口。可直接查看 [200 张照片的模型实验](docs/experiments/trial.md)和[全局重排对照](docs/experiments/audit.md#200-图离线重分配实验)。
+
+## 摄影署名
+
+开篇三张 iPhone 16 Pro 锁屏截图中的摄影来自 Unsplash，依次为 [ysdnsingh](https://unsplash.com/photos/vUqQUabK3e8)、[rocinante_11](https://unsplash.com/photos/vPyhiJjBlSM)、[withfede](https://unsplash.com/photos/lt8JTmjav2Y)。
 
 ## 许可证
 
