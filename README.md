@@ -14,7 +14,7 @@
 
 从 [Unsplash Dataset Lite](https://github.com/unsplash/datasets) 的摄影标签中找词，用 [ECDICT](https://github.com/skywind3000/ECDICT) 查音标和中文释义。视觉语言模型（VLM）看竖屏裁切后的照片，判断画面能否解释这个词，并从词典里选一个贴切的短义。例如，照片里一只狗戴着 *collar*，这个词就取“颈圈”这一义。
 
-每轮中，照片和单词都只出现一次。当前词库共 129 对，播完循环。文字会根据照片的明暗和留白调整颜色与位置。
+每轮中，照片和单词都只出现一次。当前词库共 **1,054 对**，每天两张，**527 天**后循环。文字会根据照片的明暗和留白调整颜色与位置。
 
 ## 在 iPhone 上使用
 
@@ -148,7 +148,7 @@ lexiscape site                   # 生成 output/pages/
 **2. 先离线检查候选量。** 以下命令只读。全新环境没有本地审核记录，`approved` 和 `matched` 为零是正常的。公开词库无法还原完整审核库。
 
 ```sh
-lexiscape batch --name library --count 1000 --dry-run
+lexiscape batch --name library --count 2512 --dry-run
 ```
 
 **3. 需要新增审核时才配置百炼。** 使用北京区业务空间 ID（以 `ws-` 开头，仅填 ID）和有权调用 Qwen3.7 Flash 的 API Key。以下在 Bash 中运行，输入密钥时不回显。程序直接读取环境变量。
@@ -163,17 +163,17 @@ export DASHSCOPE_WORKSPACE_ID DASHSCOPE_API_KEY
 下面的命令**会向百炼发送裁切预览与词条并产生费用**。确认数据授权和费率后再运行。示例将 `library` 的累计估算限额设为人民币 1 元，含已用和待结算金额。它不能替代平台限额。`--count` 指整库目标上限。`--review-only` 只入库，不取高清图或渲染。
 
 ```sh
-lexiscape batch --name library --count 1000 --live --review-only --budget 1
+lexiscape batch --name library --count 2512 --live --review-only --budget 1
 unset DASHSCOPE_API_KEY DASHSCOPE_WORKSPACE_ID
 ```
 
 每次只运行一个建库进程。备份 `data/cache/audit.sqlite` 和原始数据。中断后已确认的记录可复用，若存在未结算请求，先核账。
 
-**4. 离线重排并导出。** 先看 `matched`。确认接受变化后再导出，尤其是从空库起步时，少量结果也会替换原有整份词库。
+**4. 离线重排并导出。** 先看 `matched`。当前快照有 2,512 个候选原形，示例以此为上限。省略 `export` 的 `--count` 会默认截到 1,000 对。确认接受变化后再导出，尤其是从空库起步时，少量结果也会替换原有整份词库。
 
 ```sh
-lexiscape batch --name library --count 1000 --dry-run
-lexiscape export --count 1000
+lexiscape batch --name library --count 2512 --dry-run
+lexiscape export --count 2512
 git diff -- catalog.json
 ```
 

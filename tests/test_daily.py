@@ -29,6 +29,19 @@ class CatalogTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate(dict(self.catalog, items=[self.items[0], row]))
 
+    def test_legacy_unsplash_paths(self):
+        for path in (
+            "8/nepal.jpg",
+            "7/hills.JPG",
+            "uploads/14119134053843bc6fcfc/06b79f51",
+        ):
+            row = dict(self.items[0], source="https://images.unsplash.com/" + path)
+            self.assertEqual(build([row])["items"][0], row)
+        for path in ("../photo", "7//hills.jpg", "8/a.jpg?x=1", "7/%2e%2e/x", "a.html"):
+            row = dict(self.items[0], source="https://images.unsplash.com/" + path)
+            with self.assertRaises(ValueError):
+                validate(dict(self.catalog, items=[row]))
+
     def test_hong_kong_boundaries(self):
         for value, day, hour in [
             ("2026-12-31T19:59", "2026-12-31", 16),

@@ -62,7 +62,9 @@ def validate(obj: object) -> Catalog:
             or not re.fullmatch("[A-Za-z0-9_.-]+", row["author"])
             or row["photo_url"] != "https://unsplash.com/photos/" + pid
             or not re.fullmatch(
-                r"https://images\.unsplash\.com/[A-Za-z0-9_-]+", row["source"]
+                # Older Unsplash photos use nested paths and JPEG extensions.
+                r"https://images\.unsplash\.com/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\.(?i:jpe?g))?",
+                row["source"],
             )
             or not row["phonetic"].strip()
             or not row["gloss"].strip()
